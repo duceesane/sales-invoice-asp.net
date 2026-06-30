@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Guriga";
+}
+<h1>Dashboard - Nidaamka Maamulka Iibka</h1>
+
+<div class="dashboard-cards">
+    <div class="card-stat">
+        <div class="num">@ViewBag.ProductCount</div>
+        <div class="label">Alaabta Guud</div>
+    </div>
+    <div class="card-stat">
+        <div class="num">@ViewBag.CustomerCount</div>
+        <div class="label">Macaamiisha</div>
+    </div>
+    <div class="card-stat">
+        <div class="num">@ViewBag.SaleCount</div>
+        <div class="label">Dhammaystiran ee Iibka</div>
+    </div>
+    <div class="card-stat">
+        <div class="num">$@String.Format("{0:N2}", ViewBag.TotalRevenue)</div>
+        <div class="label">Wadarta Dakhliga</div>
+    </div>
+</div>
+
+<div class="toolbar">
+    <a class="btn btn-primary" href="/Products/Create">+ Ku Dar Alaab</a>
+    <a class="btn btn-success" href="/Customers/Create">+ Ku Dar Macmiil</a>
+    <a class="btn btn-secondary" href="/Sales/Create">+ Diiwaan Geli Iib</a>
+</div>

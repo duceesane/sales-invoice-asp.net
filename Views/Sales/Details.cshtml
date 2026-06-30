@@ -1,0 +1,31 @@
+@model Sale
+@{ ViewData["Title"] = "Faahfaahinta Iibka"; }
+
+<h1>Faahfaahinta Iibka #@Model.Id</h1>
+
+<div class="card" style="background:#fff;padding:24px;border-radius:8px;max-width:700px;">
+    <p><strong>Macmiilka:</strong> @Model.Customer?.Name</p>
+    <p><strong>Telefoonka:</strong> @Model.Customer?.Phone</p>
+    <p><strong>Taariikhda:</strong> @Model.Date.ToString("yyyy-MM-dd HH:mm")</p>
+
+    <table style="margin-top:16px;">
+        <thead>
+            <tr><th>Alaabta</th><th>Tirada</th><th>Qiimaha Halkii</th><th>Wadarta</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Product?.Name</td>
+                <td>@item.Quantity</td>
+                <td>$@String.Format("{0:N2}", item.UnitPrice)</td>
+                <td>$@String.Format("{0:N2}", item.Quantity * item.UnitPrice)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <h2 style="margin-top:18px;">Wadarta Guud: $@String.Format("{0:N2}", Model.Total)</h2>
+
+    <a class="btn btn-secondary" href="/Sales" style="margin-top:14px;display:inline-block;">Ku Noqo</a>
+</div>

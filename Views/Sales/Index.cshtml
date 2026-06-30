@@ -1,0 +1,33 @@
+@model List<Sale>
+@{ ViewData["Title"] = "Iibka"; }
+
+<div class="toolbar">
+    <h1>Diiwaanka Iibka</h1>
+    <a class="btn btn-primary" href="/Sales/Create">+ Iib Cusub</a>
+</div>
+
+<table>
+    <thead>
+        <tr><th>#</th><th>Macmiilka</th><th>Taariikhda</th><th>Alaabooyinka</th><th>Wadarta</th><th>Ficillada</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Customer?.Name</td>
+            <td>@s.Date.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@s.Items.Count alaab</td>
+            <td>$@String.Format("{0:N2}", s.Total)</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="/Sales/Details/@s.Id">Faahfaahin</a>
+                <a class="btn btn-danger btn-sm" href="/Sales/Delete/@s.Id">Tirtir</a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="6">Wax iib ah lagama helin.</td></tr>
+    }
+    </tbody>
+</table>

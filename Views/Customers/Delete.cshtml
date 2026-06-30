@@ -1,0 +1,16 @@
+@model Customer
+@{ ViewData["Title"] = "Tirtir Macmiil"; }
+
+<h1>Ma hubtaa inaad tirtirto?</h1>
+
+<div class="card" style="background:#fff;padding:24px;border-radius:8px;max-width:500px;">
+    <p><strong>Magaca:</strong> @Model.Name</p>
+    <p><strong>Telefoonka:</strong> @Model.Phone</p>
+    <p><strong>Cinwaanka:</strong> @Model.Address</p>
+
+    <form asp-action="Delete" method="post" style="margin-top:18px;">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Haa, Tirtir</button>
+        <a class="btn btn-secondary" href="/Customers">Maya, Jooji</a>
+    </form>
+</div>

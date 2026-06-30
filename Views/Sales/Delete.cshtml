@@ -1,0 +1,16 @@
+@model Sale
+@{ ViewData["Title"] = "Tirtir Iib"; }
+
+<h1>Ma hubtaa inaad tirtirto iibkan?</h1>
+
+<div class="card" style="background:#fff;padding:24px;border-radius:8px;max-width:500px;">
+    <p><strong>Macmiilka:</strong> @Model.Customer?.Name</p>
+    <p><strong>Taariikhda:</strong> @Model.Date.ToString("yyyy-MM-dd HH:mm")</p>
+    <p><strong>Wadarta:</strong> $@String.Format("{0:N2}", Model.Total)</p>
+
+    <form asp-action="Delete" method="post" style="margin-top:18px;">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Haa, Tirtir</button>
+        <a class="btn btn-secondary" href="/Sales">Maya, Jooji</a>
+    </form>
+</div>

@@ -1,0 +1,35 @@
+@model List<Product>
+@{ ViewData["Title"] = "Alaabta"; }
+
+<div class="toolbar">
+    <h1>Alaabta</h1>
+    <a class="btn btn-primary" href="/Products/Create">+ Ku Dar Alaab Cusub</a>
+</div>
+
+<form method="get" class="form-group" style="max-width:300px;">
+    <input type="search" name="search" placeholder="Raadi alaab..." value="@Context.Request.Query["search"]" />
+</form>
+
+<table>
+    <thead>
+        <tr><th>Magaca</th><th>Qiimaha</th><th>Stock</th><th>Ficillada</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>$@String.Format("{0:N2}", p.Price)</td>
+            <td>@p.Stock</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="/Products/Edit/@p.Id">Bedel</a>
+                <a class="btn btn-danger btn-sm" href="/Products/Delete/@p.Id">Tirtir</a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="4">Wax alaab ah lagama helin.</td></tr>
+    }
+    </tbody>
+</table>

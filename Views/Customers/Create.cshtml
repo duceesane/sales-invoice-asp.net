@@ -1,0 +1,27 @@
+@model Customer
+@{ ViewData["Title"] = "Ku Dar Macmiil"; }
+
+<h1>Ku Dar Macmiil Cusub</h1>
+
+<form asp-action="Create" method="post" class="card">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+    <div class="form-group">
+        <label asp-for="Name">Magaca Macmiilka</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Phone">Telefoonka</label>
+        <input asp-for="Phone" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Address">Cinwaanka</label>
+        <input asp-for="Address" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Keydi</button>
+    <a class="btn btn-secondary" href="/Customers">Jooji</a>
+</form>
